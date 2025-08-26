@@ -38,13 +38,21 @@ public class Main {
 
         // Affichage test
         System.out.println("=== Liste des animaux ===");
-        for (Animal animal : animalDAO.getAllAnimaux()) {
-            System.out.println(animal.getNom() + " (" + animal.getEspece() + ")");
+        if (animalDAO.getAllAnimaux() != null) {
+            for (Animal animal : animalDAO.getAllAnimaux()) {
+                System.out.println(animal.getNom() + " (" + animal.getEspece() + ")");
+            }
+        } else {
+            System.out.println("Aucun animal trouvé.");
         }
 
         System.out.println("=== Liste des vétérinaires ===");
-        for (Veterinaire vet : vetDAO.getAllVeterinaires()) {
-            System.out.println(vet.getNom() + " - " + vet.getSpecialite());
+        if (vetDAO.getAllVeterinaires() != null) {
+            for (Veterinaire vet : vetDAO.getAllVeterinaires()) {
+                System.out.println(vet.getNom() + " - " + vet.getSpecialite());
+            }
+        } else {
+            System.out.println("Aucun vétérinaire trouvé.");
         }
 
         // Mettre à jour un animal
