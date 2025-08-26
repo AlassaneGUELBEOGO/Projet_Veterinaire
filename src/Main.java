@@ -1,0 +1,55 @@
+import dao.*;
+import model.*;
+import java.util.Date;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // === Saisie Proprietaire ===
+        System.out.print("Nom du propriétaire : ");
+        String nom = scanner.nextLine();
+        System.out.print("Prénom du propriétaire : ");
+        String prenom = scanner.nextLine();
+        System.out.print("Téléphone : ");
+        String telephone = scanner.nextLine();
+        System.out.print("Adresse : ");
+        String adresse = scanner.nextLine();
+
+        ProprietaireDAO proprietaireDAO = new ProprietaireDAO();
+        Proprietaire p = new Proprietaire(0, nom, prenom, telephone, adresse);
+        proprietaireDAO.ajouterProprietaire(p);
+
+        // === Animal ===
+        AnimalDAO animalDAO = new AnimalDAO();
+        Animal a = new Animal(0, "Rex", "Chien", "Berger", new Date(), p.getId_proprietaire());
+        animalDAO.ajouterAnimal(a);
+
+        // === Veterinaire ===
+        VeterinaireDAO vetDAO = new VeterinaireDAO();
+        Veterinaire v = new Veterinaire(0, "Zongo", "Moussa", "Chirurgie");
+        vetDAO.ajouterVeterinaire(v);
+
+        // === Consultation ===
+        ConsultationDAO consultDAO = new ConsultationDAO();
+        Consultation c = new Consultation(0, new Date(), "Vaccination", a.getId_animal(), v.getId_veterinaire());
+        consultDAO.ajouterConsultation(c);
+
+        // Affichage test
+        System.out.println("=== Liste des animaux ===");
+        for (Animal animal : animalDAO.getAllAnimaux()) {
+            System.out.println(animal.getNom() + " (" + animal.getEspece() + ")");
+        }
+
+        System.out.println("=== Liste des vétérinaires ===");
+        for (Veterinaire vet : vetDAO.getAllVeterinaires()) {
+            System.out.println(vet.getNom() + " - " + vet.getSpecialite());
+        }
+
+        // Mettre à jour un animal
+        a.setNom("Max");
+        animalDAO.mettreAJourAnimal(a);
+        scanner.close();
+    }
+}
